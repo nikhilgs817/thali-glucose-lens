@@ -1,4 +1,4 @@
-# Thali Glucose Lens
+# Plate & Pulse
 
 Snap a photo of your Indian meal. The app names the dish, works out carbs and protein, takes your
 insulin dose in one tap, and shows how your FreeStyle Libre glucose responded over the next 3 hours.

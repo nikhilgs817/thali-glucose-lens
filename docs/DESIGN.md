@@ -72,3 +72,7 @@ SQLite file.
 3b. Coach reviews: daily, then weekly and monthly once there is enough data.
 4. Your own dish model (train, MLflow, ONNX), corrections feed retraining.
 5. iPhone capture app sending photos to the PC.
+
+## Name and icon
+
+The app is called **Plate & Pulse**. The icon is a plate with a glucose curve across it, on Libre yellow. Files are in `assets/icon/`: `plate-pulse.svg` (source), `app.ico` (Windows, 16 to 256 px), `ios-1024.png` (iPhone, full square, iOS rounds the corners) and `plate-pulse-512.png`. The repo keeps its name, thali-glucose-lens.
