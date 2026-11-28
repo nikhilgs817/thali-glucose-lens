@@ -13,8 +13,11 @@ LibreLinkUp is Abbott's app for followers. The service signs in as a follower of
 4. Keep your phone's Libre app online, since readings go up from there.
 
 ## 2. Install on the PC
-Needs Python 3.11 or newer.
+Needs Python 3.11 or newer and Git. Until pull request 1 is merged, the code is on its branch:
 ```
+git clone https://github.com/nikhilgs817/thali-glucose-lens
+cd thali-glucose-lens
+git checkout milestone-1-glucose-service
 cd glucose-service
 python -m venv .venv
 .venv\Scripts\activate
