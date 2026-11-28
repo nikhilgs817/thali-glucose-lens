@@ -36,6 +36,29 @@ value; tune it by eye). Yellow is too light for text on the grey canvas, so:
 - Text that needs the accent: dark amber #8A5A00 (about 5:1 on the canvas).
 - Status colours (high, low, in range) stay separate from the accent and always come with a word.
 
+## Insulin panel (on the same page)
+- Two tiles: **Humalog** (fast acting) and **Tresiba** (long acting, once a day). Each shows the last dose
+  and how long ago it was.
+- **Log Humalog / Log Tresiba** opens a units stepper (pre-filled with your last dose of that insulin),
+  a "when" choice (Now, 15 min, 30 min, 1 h ago) and one Log button. A toast confirms with Undo.
+- Doses you confirm on a meal card are logged as Humalog automatically.
+- "Today's insulin" lists every dose with its time and source, plus the day's Humalog total.
+- Each dose shows on the glucose strip as a small marker (yellow for Humalog, slate for Tresiba).
+- The app only records what you took. It never suggests a dose.
+
+## Coach (daily, weekly, monthly)
+A section at the bottom with Today / This week / This month. Daily review at 10 PM, weekly on Sunday,
+monthly on the 1st.
+- **Numbers**: time in range (70 to 180 mg/dL) with a below/in/above bar, average, lows under 70,
+  biggest rise; monthly adds GMI (3.31 + 0.02392 x average mg/dL) and variability (CV%, steady under 36%).
+- **Keep doing** and **Try changing**: 2 or 3 points each, from patterns in your own data: which dishes
+  and times spike or stay steady, walks after meals, late dinners, late or missed Tresiba, logging gaps.
+- **For your doctor**: anything that points at insulin doses or ratios (night lows after a dinner dose,
+  Tresiba timing drift) is flagged to raise with your diabetes care team, never turned into a dose tip.
+- How: rules over SQLite (meal windows, rises, time in range by period), each with a minimum number of
+  meals before it can fire, so one odd day doesn't become advice. A local LLM may reword the findings,
+  but only the rules decide what is said.
+
 ## Build choice
 Reuse CarPlay Sync's C# WinForms code for the page (Theme, SongList painting, ProgressLine, banner),
 so it looks and moves the same. The model runs in C# through ONNX Runtime. Python stays for what it
@@ -45,6 +68,7 @@ SQLite file.
 ## Milestones
 1. Glucose service (Python) filling SQLite, plus the header pill and glucose strip on the page.
 2. Meal cards with photos from a folder, steps up to Your turn, dose confirm.
-3. Glucose step: the 3-hour window, ring and mini curve, per-meal numbers.
+3. Glucose step: the 3-hour window, ring and mini curve, per-meal numbers. Insulin panel.
+3b. Coach reviews: daily, then weekly and monthly once there is enough data.
 4. Your own dish model (train, MLflow, ONNX), corrections feed retraining.
 5. iPhone capture app sending photos to the PC.
