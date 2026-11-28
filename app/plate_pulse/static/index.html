@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plate &amp; Pulse</title>
+<link rel="icon" href="/static/icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<div class="app" id="view-desktop">
+  <header>
+    <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#FFC700"/><circle cx="50" cy="52" r="34" fill="#F4F6F9"/><circle cx="50" cy="52" r="27" fill="none" stroke="#DDE3EA" stroke-width="2.5"/><path d="M10 62 H24 C31 62 33 30 42 30 C51 30 53 66 62 66 C68 66 70 56 76 56 H90" fill="none" stroke="#3D4B63" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="42" cy="30" r="5" fill="#FFC700" stroke="#3D4B63" stroke-width="3"/></svg>
+    <div class="titles">
+      <h1>Plate &amp; Pulse</h1>
+      <p class="sub">Snap your meal, pick the dish, log your Humalog. The app watches your Libre for 3 hours.</p>
+    </div>
+    <span class="pill off" id="librePill"><i></i>Libre not set up</span>
+    <button class="icon-btn raised" id="aboutBtn" aria-label="About">i</button>
+    <button class="icon-btn raised" id="setBtn" aria-label="Settings and iPhone"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3D4B63" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button>
+  </header>
+
+  <nav class="tabs inset pages" aria-label="Page">
+    <button data-page="log" aria-current="page">Today</button>
+    <button data-page="insights" aria-current="false">Insights</button>
+  </nav>
+
+  <div class="page" id="page-log">
+  <section class="banner raised" id="libreBanner" hidden>
+    <span class="pill warn"><i></i>Libre</span>
+    <p id="libreText"></p>
+    <button class="btn" id="libreHelp">How to connect</button>
+  </section>
+
+  <section class="strip raised" aria-label="Glucose now">
+    <div class="now">
+      <span class="label">Glucose now</span>
+      <div class="reading"><span id="nowVal">--</span><small>mg/dL</small></div>
+      <span class="trend"><b id="trendArrow">→</b> <span id="trendText">no reading yet</span></span>
+    </div>
+    <svg class="spark" id="spark" viewBox="0 0 640 110" role="img" aria-label="Glucose over the last 6 hours"></svg>
+  </section>
+
+  <section class="insulin raised" aria-label="Insulin">
+    <div class="ins-head"><h2>Insulin</h2><span class="hint">Log what you took. Doses you log on a meal card show up here too.</span></div>
+    <div class="ins-grid">
+      <div class="ins-tile" id="tile-Humalog"></div>
+      <div class="ins-tile" id="tile-Tresiba"></div>
+      <div class="ins-log inset"><h3 id="insHead">Today's insulin</h3><ul id="insList"></ul></div>
+    </div>
+  </section>
+
+  <section class="drinks raised" aria-label="Coffee and water">
+    <div class="ins-head"><h2>Coffee and water</h2><span class="hint">One tap each, here or on your iPhone.</span></div>
+    <div class="drink-grid">
+      <div class="drink" id="drink-coffee"></div>
+      <div class="drink" id="drink-water"></div>
+    </div>
+  </section>
+
+  <section class="drop raised" aria-label="Add a meal">
+    <label class="zone inset" id="zone" for="fileIn">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#58657C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+      <div><b>Drop food photos here</b><br>Photos you snap on your iPhone show up here by themselves.</div>
+    </label>
+    <input type="file" id="fileIn" accept="image/*" multiple hidden>
+    <div class="actions">
+      <button class="btn primary" id="addBtn">Add photo</button>
+      <button class="btn" id="noPhotoBtn">Log without a photo</button>
+    </div>
+  </section>
+
+  <div class="section-head">
+    <h2>Meals today</h2>
+    <span class="counts" id="counts"></span>
+    <button class="btn" id="clearBtn">Hide finished</button>
+  </div>
+  <div class="cards" id="cards"></div>
+  </div>
+
+  <div class="page" id="page-insights" hidden>
+  <div class="ins-bar">
+    <h2>Insights</h2>
+    <div class="seg inset" id="periodSeg" role="group" aria-label="Period">
+      <button data-period="day" aria-pressed="true">Day</button><button data-period="week" aria-pressed="false">Week</button><button data-period="month" aria-pressed="false">Month</button>
+    </div>
+    <span class="hint" id="periodNote"></span>
+  </div>
+  <section class="coach raised" aria-label="Coach">
+    <div class="coach-head"><h2>Coach</h2><span class="hint" id="coachNext"></span></div>
+    <div class="tiles" id="coachTiles"></div>
+    <div class="advice">
+      <div class="keep"><h3><i>✓</i>Keep doing</h3><ul id="coachKeep"></ul></div>
+      <div class="try"><h3><i>↻</i>Try changing</h3><ul id="coachTry"></ul></div>
+    </div>
+    <div class="doctor inset" id="coachDoc"></div>
+  </section>
+  <section class="panel raised" aria-label="Carbs and protein">
+    <div class="panel-head"><h2>Carbs and protein</h2>
+      <span class="legend"><span><i style="background:#FFC700"></i>Carbs</span><span><i style="background:#3D4B63"></i>Protein</span></span></div>
+    <div class="tiles three" id="nutTiles"></div>
+    <div id="nutChart"></div>
+  </section>
+  <section class="panel raised" aria-label="What you ate">
+    <div class="panel-head"><h2>What you ate</h2><span class="hint" id="foodNote"></span></div>
+    <div class="food-grid" id="foodGrid"></div>
+  </section>
+  <section class="panel raised" aria-label="Coffee and water">
+    <div class="panel-head"><h2>Coffee and water</h2>
+      <span class="legend"><span><i style="background:#8A5A3C"></i>Coffee and chai</span><span><i style="background:#2563C8"></i>Water</span></span></div>
+    <div class="tiles three" id="drinkTiles"></div>
+    <div id="drinkChart"></div>
+  </section>
+  </div>
+
+  <p class="foot">Carbs come from a starter list of typical servings and your own edits. Not a medical device, and not for dosing decisions.</p>
+</div>
+
+<button class="ask-fab" id="askFab" title="Ask Plate &amp; Pulse (drag to move)" aria-label="Ask Plate &amp; Pulse" aria-expanded="false" aria-controls="askPanel">
+  <span class="px-mark" aria-hidden="true"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#FFC700"/><circle cx="50" cy="52" r="34" fill="#F4F6F9"/><circle cx="50" cy="52" r="27" fill="none" stroke="#DDE3EA" stroke-width="2.5"/><path d="M10 62 H24 C31 62 33 30 42 30 C51 30 53 66 62 66 C68 66 70 56 76 56 H90" fill="none" stroke="#3D4B63" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="42" cy="30" r="5" fill="#FFC700" stroke="#3D4B63" stroke-width="3"/></svg></span>
+  <span class="ask-label">Ask</span>
+</button>
+<section class="ask-panel raised" id="askPanel" role="dialog" aria-label="Ask Plate &amp; Pulse">
+  <div class="ask-head"><span class="px-mark sm" aria-hidden="true"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#FFC700"/><circle cx="50" cy="52" r="34" fill="#F4F6F9"/><circle cx="50" cy="52" r="27" fill="none" stroke="#DDE3EA" stroke-width="2.5"/><path d="M10 62 H24 C31 62 33 30 42 30 C51 30 53 66 62 66 C68 66 70 56 76 56 H90" fill="none" stroke="#3D4B63" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="42" cy="30" r="5" fill="#FFC700" stroke="#3D4B63" stroke-width="3"/></svg></span><b>Ask Plate &amp; Pulse<small>Answers come from your own meals, doses and readings</small></b><button id="askClose" aria-label="Close">×</button></div>
+  <div class="ask-log" id="askLog" aria-live="polite"></div>
+  <div class="ask-chips" id="askChips"></div>
+  <form class="ask-form" id="askForm"><input id="askInput" placeholder="Ask about a meal, a dish or a pattern" autocomplete="off" aria-label="Your question"><button class="btn primary" type="submit">Send</button></form>
+</section>
+
+<dialog class="sheet" id="setDlg" aria-label="Settings">
+  <div class="sheet-in raised">
+    <h2>Settings <button data-close aria-label="Close">×</button></h2>
+    <h3>Your iPhone</h3>
+    <div class="qr"><div class="code" id="qrCode"></div>
+      <div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:8px">
+        <ol><li>Join the same Wi-Fi as this PC.</li><li>Point the iPhone camera at the code and open the link.</li><li>In Safari tap Share, then <b>Add to Home Screen</b>.</li></ol>
+        <code id="qrUrl"></code>
+        <p class="hint">If the page won't open, allow Plate &amp; Pulse on private networks when Windows asks about the firewall.</p>
+      </div></div>
+    <h3>Libre</h3>
+    <p id="libreDetail"></p>
+    <h3>Coffee and water</h3>
+    <div class="set-grid">
+      <label>Water goal, glasses a day<input class="field" type="number" min="1" max="30" id="setWater"></label>
+      <label>Glass size, ml<input class="field" type="number" min="50" max="1000" id="setGlass"></label>
+      <label>Caffeine in a coffee, mg<input class="field" type="number" min="0" max="500" id="setCoffee"></label>
+      <label>Caffeine in a chai, mg<input class="field" type="number" min="0" max="500" id="setChai"></label>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" id="saveSet">Save</button><a class="btn" href="/api/export.csv" style="text-decoration:none;color:inherit">Export meals as CSV</a></div>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="aboutDlg" aria-label="About">
+  <div class="sheet-in raised">
+    <h2>About Plate &amp; Pulse <button data-close aria-label="Close">×</button></h2>
+    <p>Everything stays on this PC: your photos, meals, insulin log and Libre readings, in the data folder next to the app.</p>
+    <p>Glucose comes from LibreLinkUp, an unofficial connection that Abbott can change. Carbs are estimates for a typical serving.</p>
+    <p>The coach and Ask only describe patterns in your own log. They never suggest insulin doses, ratios or timing. Bring those questions to your diabetes care team.</p>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"><span id="toastText"></span><button id="toastUndo">Undo</button></div>
+<div class="bar"><div class="bar-in raised"><p id="barText"></p><button class="btn primary" id="barBtn"></button></div></div>
+
+<script src="/static/common.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

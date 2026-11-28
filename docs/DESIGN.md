@@ -26,7 +26,7 @@ This design is frozen until milestone 1 runs on the PC. New ideas go under Versi
 - Status pill: WORKING, YOUR TURN, WATCHING, DONE.
 - Five steps, each with a node: **Photo → Dish → Nutrition → Your turn → Glucose**.
   - The running step pulses the accent colour, and the groove leading into it flows (as in SongList).
-  - **Dish**: shows the model's guess; if it is unsure, the card asks with 2 or 3 tappable dishes.
+  - **Dish**: you tap the dish from suggestions for that meal, or search. Later the model's guess fills this in.
   - **Your turn**: one tap. Your usual dose is pre-filled; confirm or nudge it.
   - **Glucose**: the 3-hour window after the meal fills as a progress ring (as the download ring
     does), and a mini curve grows on the card. At the end it shows rise, peak time and back-in-range.
@@ -95,19 +95,24 @@ monthly on the 1st.
   but only the rules decide what is said.
 
 ## Build choice
-Reuse CarPlay Sync's C# WinForms code for the page (Theme, SongList painting, ProgressLine, banner),
-so it looks and moves the same. The model runs in C# through ONNX Runtime. Python stays for what it
-is best at: the LibreLinkUp poller (milestone 1) and model training with MLflow. Both sides share one
-SQLite file.
+Changed on Nov 28 so everything could be ready for one install session:
+- **One Python app** (`app/`): FastAPI and SQLite, with the LibreLinkUp poller running inside it, so
+  there is one thing to install and start. The desktop window is Edge in app mode, showing the same
+  screens and motion as the preview. Milestone 1's `glucose-service/` is still there but optional.
+- **iPhone**: a web page the PC serves over your home Wi-Fi, saved to the home screen. A native app
+  would need a Mac and Xcode. Pairing is a QR code in Settings with a private key.
+- **Dish step**: for now you tap the dish from a list of about 80 Indian dishes (or add your own) and
+  the carbs fill in. Your own dish model comes after a few weeks of logging gives it labelled photos;
+  it will slot in as a first guess on the same step. Training stays in Python with MLflow.
 
 ## Milestones
-1. Glucose service (Python) filling SQLite, plus the header pill and glucose strip on the page.
-2. Meal cards with photos from a folder, steps up to Your turn, dose confirm.
-3. Glucose step: the 3-hour window, ring and mini curve, per-meal numbers. Insulin panel, coffee and water.
-3b. Insights page: carbs and protein, what you ate, coffee and water, then the coach reviews.
-3c. Ask: fixed question types over SQLite, then a small local model on top.
-4. Your own dish model (train, MLflow, ONNX), corrections feed retraining.
-5. iPhone capture app sending photos to the PC, with the coffee and water taps.
+1. Glucose service (Python) filling SQLite. Done, now built into the app.
+2. Meal cards, steps up to Your turn, dose confirm. Done.
+3. Glucose step, insulin panel, coffee and water. Done.
+3b. Insights page with the coach reviews. Done.
+3c. Ask: fixed question types over SQLite. Done. A small local model on top comes later.
+4. Your own dish model (train, MLflow, ONNX), from the photos and dishes you log.
+5. iPhone capture page. Done, as a home-screen web app.
 
 ## Name and icon
 

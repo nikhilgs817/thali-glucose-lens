@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Plate &amp; Pulse">
+<meta name="theme-color" content="#E8ECF2">
+<title>Plate &amp; Pulse</title>
+<link rel="apple-touch-icon" href="/static/icon-180.png">
+<link rel="manifest" id="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/static/app.css">
+<style>
+body{padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));font-size:15px}
+.p-scroll{max-width:480px;margin:0 auto;overflow:visible;padding:0}
+.flash-cover{position:fixed;z-index:20}
+.row .extra{margin-top:8px}
+.row .pick .field{width:100%;font-size:16px}
+.row .chip{padding:7px 12px}
+.unpaired{padding:20px;text-align:center;display:flex;flex-direction:column;gap:8px}
+.toast{bottom:calc(24px + env(safe-area-inset-bottom))}
+.lib{text-align:center;font-size:13px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+</style>
+</head>
+<body class="phone-view">
+<div class="p-scroll" id="pScroll">
+  <div class="p-head">
+    <svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#FFC700"/><circle cx="50" cy="52" r="34" fill="#F4F6F9"/><circle cx="50" cy="52" r="27" fill="none" stroke="#DDE3EA" stroke-width="2.5"/><path d="M10 62 H24 C31 62 33 30 42 30 C51 30 53 66 62 66 C68 66 70 56 76 56 H90" fill="none" stroke="#3D4B63" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="42" cy="30" r="5" fill="#FFC700" stroke="#3D4B63" stroke-width="3"/></svg>
+    <h2>Plate &amp; Pulse</h2>
+    <span class="pill off" id="pcPill"><i></i>Connecting</span>
+  </div>
+  <div class="unpaired raised" id="unpaired" hidden>
+    <b>This iPhone isn't paired yet</b>
+    <span>On your PC, open Plate &amp; Pulse, tap Settings and scan the code with your camera.</span>
+  </div>
+  <div class="p-glu raised">
+    <div class="now"><span class="label">Glucose</span><div class="reading"><span id="pNow">--</span><small>mg/dL</small></div><span class="trend" id="pTrend"></span></div>
+    <svg id="pSpark" viewBox="0 0 200 48" preserveAspectRatio="none" aria-hidden="true"></svg>
+  </div>
+  <div class="shutter-area">
+    <label class="shutter" for="cam" aria-label="Snap your meal" role="button" tabindex="0">
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#3D4B63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+    </label>
+    <input type="file" id="cam" accept="image/*" capture="environment" hidden>
+    <b>Snap your meal</b>
+    <span>It goes straight to your PC. That's it.</span>
+    <label class="lib" for="lib">or choose photos you took earlier</label>
+    <input type="file" id="lib" accept="image/*" multiple hidden>
+  </div>
+  <div class="p-quick">
+    <button class="chip" data-act="drink" data-drink="coffee" data-type="Filter coffee">+ Coffee</button>
+    <button class="chip" data-act="drink" data-drink="coffee" data-type="Chai">+ Chai</button>
+    <button class="chip" data-act="drink" data-drink="water">+ Water</button>
+    <button class="chip" data-act="tresiba" id="tresChip" hidden></button>
+    <span id="pDrinks"></span>
+  </div>
+  <div class="p-list"><h3>Today</h3><div id="pRows" class="p-list"></div></div>
+</div>
+<div class="flash-cover" id="flashCover"></div>
+<div class="toast" id="toast" role="status"><span id="toastText"></span><button id="toastUndo">Undo</button></div>
+<script src="/static/common.js"></script>
+<script src="/static/phone.js"></script>
+</body>
+</html>
