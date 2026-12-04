@@ -1,0 +1,3 @@
+pylibrelinkup==0.11.2
+python-dotenv>=1.0
+matplotlib>=3.8
