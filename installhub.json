@@ -14,7 +14,11 @@
       "firstInstall": { "run": "install.bat", "admin": false, "interactive": true, "timeoutSec": 1800 },
       "update": { "run": "install.bat hub", "admin": false, "interactive": false, "timeoutSec": 900 },
       "startedByUpdate": true,
-      "health": { "url": "http://127.0.0.1:8765/api/state" }
+      "start": { "exe": ".venv\\Scripts\\pythonw.exe", "args": "\"{installDir}\\run.py\"", "onlyIfWasRunning": true },
+      "health": { "url": "http://127.0.0.1:8765/api/state" },
+      "open": { "url": "http://127.0.0.1:8765/" },
+      "ports": [8765],
+      "autostart": { "startup": "Plate & Pulse.lnk" }
     }
   ]
 }
