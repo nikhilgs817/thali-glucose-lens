@@ -1,0 +1,24 @@
+{
+  "manifestVersion": 1,
+  "apps": [
+    {
+      "id": "plate-pulse",
+      "name": "Plate & Pulse",
+      "kind": "source-zip",
+      "asset": "plate-pulse-{version}.zip",
+      "checksums": "SHA256SUMS.txt",
+      "installDir": "%USERPROFILE%\\Plate & Pulse",
+      "keep": [".venv", ".env", "data", "data-demo"],
+      "backup": ["data", ".env"],
+      "stop": { "processes": [{ "name": "pythonw.exe", "commandLineContains": "{installDir}\\run.py" }] },
+      "firstInstall": { "run": "install.bat", "admin": false, "interactive": true, "timeoutSec": 1800 },
+      "update": { "run": "install.bat hub", "admin": false, "interactive": false, "timeoutSec": 900 },
+      "startedByUpdate": true,
+      "start": { "exe": ".venv\\Scripts\\pythonw.exe", "args": "\"{installDir}\\run.py\"", "onlyIfWasRunning": true },
+      "health": { "url": "http://127.0.0.1:8765/api/state" },
+      "open": { "url": "http://127.0.0.1:8765/" },
+      "ports": [8765],
+      "autostart": { "startup": "Plate & Pulse.lnk" }
+    }
+  ]
+}

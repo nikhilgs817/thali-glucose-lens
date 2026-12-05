@@ -1,6 +1,12 @@
 @echo off
 rem Plate & Pulse setup for Windows. Run it once by double-clicking.
+rem "install.bat hub": Install Hub runs this after copying a new version here. It asks nothing, never pauses,
+rem keeps your sign-in shortcut as it is and starts the app in the background without opening a window.
 cd /d "%~dp0"
+set "HUB="
+if /i "%~1"=="hub" set "HUB=1"
+set "PAUSE=pause"
+if defined HUB set "PAUSE=rem"
 echo.
 echo Setting up Plate ^& Pulse in %CD%
 echo.
@@ -11,7 +17,7 @@ if not defined PY (python --version >nul 2>&1 && set "PY=python")
 if not defined PY (
   echo Python isn't installed. Get Python 3.11 or newer from https://www.python.org/downloads/
   echo and tick "Add python.exe to PATH" in the installer. Then run this again.
-  pause
+  %PAUSE%
   exit /b 1
 )
 
@@ -23,6 +29,7 @@ echo Installing what the app needs. This takes a minute or two...
 ".venv\Scripts\python.exe" -m pip install --upgrade pip >nul
 ".venv\Scripts\python.exe" -m pip install -r requirements.txt || goto :fail
 
+if not exist ".env" if defined HUB copy ".env.example" ".env" >nul
 if not exist ".env" (
   copy ".env.example" ".env" >nul
   echo.
@@ -31,6 +38,7 @@ if not exist ".env" (
   notepad ".env"
 )
 
+if defined HUB goto hubstart
 echo.
 set /p AUTO="Start Plate & Pulse quietly every time you sign in to Windows? (Y/N) "
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\make-shortcuts.ps1" -Startup "%AUTO%"
@@ -42,8 +50,13 @@ start "" ".venv\Scripts\pythonw.exe" "%~dp0run.py" --open
 pause
 exit /b 0
 
+:hubstart
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\make-shortcuts.ps1" -Startup keep
+start "" ".venv\Scripts\pythonw.exe" "%~dp0run.py"
+exit /b 0
+
 :fail
 echo.
 echo Something went wrong above. Copy the red text and send it to Claude.
-pause
+%PAUSE%
 exit /b 1

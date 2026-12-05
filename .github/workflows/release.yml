@@ -1,0 +1,40 @@
+# On a vX.Y.Z tag: publish plate-pulse-X.Y.Z.zip (the app folder at that tag) with SHA256SUMS.txt.
+# Install Hub installs Plate & Pulse from these releases and rolls back to them.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: The app installs and imports
+        working-directory: app
+        run: |
+          pip install -r requirements.txt
+          python -c "import plate_pulse.server, plate_pulse.db; print('import ok')"
+      - name: Build the zip and publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(grep -oP '^__version__\s*=\s*"\K[^"]+' app/plate_pulse/__init__.py)
+          if [ "${GITHUB_REF_NAME#v}" != "$VERSION" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME doesn't match plate_pulse.__version__ $VERSION"; exit 1
+          fi
+          mkdir -p out
+          git archive --format=zip -o "out/plate-pulse-$VERSION.zip" HEAD:app
+          (cd out && sha256sum *.zip > SHA256SUMS.txt)
+          awk -v v="$VERSION" '/^## /{p=($2==v)} p' CHANGELOG.md > notes.md
+          [ -s notes.md ] || echo "Plate & Pulse $VERSION." > notes.md
+          gh release create "$GITHUB_REF_NAME" out/* --verify-tag --title "Plate & Pulse $VERSION" --notes-file notes.md
