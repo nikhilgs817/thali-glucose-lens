@@ -2,6 +2,11 @@
 
 Versions are `__version__` in `app/plate_pulse/__init__.py`. A `vX.Y.Z` tag publishes that version as a GitHub release.
 
+## 1.1.0 - 2026-12-15
+
+- **Command Center controls Plate & Pulse** (`/mcp`, the cc/1 standard): status (LibreLinkUp and the latest reading), settings (LibreLinkUp email, password only as set or not set, region; drink amounts), a Sync glucose now job, the log, and an `ask` tool that answers like the app's Ask box. Command Center's token, and only from this PC: the paired iPhone and anything else on the network get 403.
+- `installhub.json` gains the control block.
+
 ## 1.0.0
 
 - First versioned release of Plate & Pulse.

@@ -67,8 +67,13 @@ def create_app(data_dir, start_libre=True, clock=None):
                 return JSONResponse({"error": "This device isn't paired. Scan the code in Settings on your PC."}, 401)
         if path.startswith("/api/connect") and not local:
             return JSONResponse({"error": "Only on the PC"}, 403)
+        if path == "/mcp" and not local:            # Command Center's control endpoint: this PC only
+            return JSONResponse({"error": "Only on the PC"}, 403)
         return await call_next(request)
 
+    from .control import build as build_control
+
+    build_control(db, now).mount(app, "/mcp")     # Command Center (cc/1): its token, this PC only
     app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
     @app.get("/", response_class=HTMLResponse)
