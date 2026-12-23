@@ -2,6 +2,10 @@
 
 About 20 minutes on your Windows PC, then 2 minutes on your iPhone.
 
+**Using Command Center?** Add Plate & Pulse there and it installs the latest release into
+`%USERPROFILE%\Plate & Pulse`, runs install.bat for you, and handles updates, start, stop and
+start at sign-in. Skip to step 2.3 for the LibreLinkUp sign-in, then pair your iPhone.
+
 ## 1. Get the tools (once)
 
 1. **Python 3.11 or newer** from https://www.python.org/downloads/. In the installer, tick
@@ -10,10 +14,9 @@ About 20 minutes on your Windows PC, then 2 minutes on your iPhone.
    ```
    git clone https://github.com/nikhilgs817/thali-glucose-lens.git
    cd thali-glucose-lens
-   git checkout milestone-1-glucose-service
    ```
-   or, on GitHub, switch to the `milestone-1-glucose-service` branch, choose **Code > Download ZIP**
-   and unzip it somewhere you'll keep it, like `Documents`.
+   or download `plate-pulse-X.Y.Z.zip` from the repo's latest GitHub release and unzip it somewhere
+   you'll keep it, like `Documents`.
 
 ## 2. Install
 
@@ -50,7 +53,8 @@ From then on, use the **Plate & Pulse** icon on your desktop.
 ## Libre
 
 - The app checks LibreLinkUp every 5 minutes. The pill at the top says if it's connected.
-- To change the account, edit `app\.env` and restart (run **stop.bat**, then the desktop icon).
+- To change the account, edit `app\.env` and restart (run **stop.bat**, then the desktop icon), or
+  change it in Command Center's settings for Plate & Pulse and restart from there.
 
 ## Extras
 
@@ -60,6 +64,22 @@ From then on, use the **Plate & Pulse** icon on your desktop.
 - **Settings > Export meals as CSV** saves each meal with its carbs, protein, Humalog, rise and peak time.
 - Your data lives in `app\data`: the log `plate-pulse.db`, your photos, and `plate-pulse.log` if
   something goes wrong. Back up that folder.
+
+## Command Center
+
+Command Center controls Plate & Pulse through `http://127.0.0.1:8765/mcp` (the cc/1 standard), with
+its own token. Only this PC can use it; the iPhone and the rest of the network get refused.
+
+| What | In Command Center |
+|---|---|
+| Status | LibreLinkUp state and the latest reading with its age |
+| Settings | LibreLinkUp email, password (shown only as set or not set) and region; drink amounts |
+| Job | **Sync glucose now** reads LibreLinkUp straight away |
+| Log | `plate-pulse.log` |
+| Ask | the same answers as the app's Ask button |
+
+Updates come from GitHub releases. Command Center keeps `.venv`, `.env`, `data` and `data-demo`, and
+backs up `data` and `.env` before it updates.
 
 ## If something breaks
 
