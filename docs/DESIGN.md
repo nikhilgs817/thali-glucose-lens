@@ -104,6 +104,9 @@ Changed on Nov 28 so everything could be ready for one install session:
 - **Dish step**: for now you tap the dish from a list of about 80 Indian dishes (or add your own) and
   the carbs fill in. Your own dish model comes after a few weeks of logging gives it labelled photos;
   it will slot in as a first guess on the same step. Training stays in Python with MLflow.
+- **Command Center** (Dec 2026): the app follows the app standard. Command Center installs and
+  updates it from GitHub releases and controls it through `/mcp` (cc/1). Any AI feature added later
+  goes through AI Bridge, never straight to a provider. See the standard table in the README.
 
 ## Milestones
 1. Glucose service (Python) filling SQLite. Done, now built into the app.
